@@ -1,0 +1,1 @@
+import{ao as a}from"./index-Cy9PemPK.js";const o=async()=>(await a(async()=>{const{default:t}=await import("./press-conference-DgwbJL-w.js");return{default:t}},[])).default;export{o as loadPressConferenceStory};
