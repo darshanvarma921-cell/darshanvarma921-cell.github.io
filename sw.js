@@ -1,6 +1,6 @@
 // H2-1: the version token below is replaced at build time (vite.config.ts) from src/appVersion.ts, so every release gets a new
 // cache, a new worker, and the old caches are deleted on activate. Nobody edits this by hand.
-const CACHE_NAME = 'gridiron-gm-shell-v92-0';
+const CACHE_NAME = 'gridiron-gm-shell-v93-0';
 const SHELL = ['/', '/manifest.webmanifest', '/gridiron-icon.svg'];
 
 self.addEventListener('install', event => {
@@ -10,7 +10,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME && !key.startsWith('booth-v1-')).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -21,6 +21,7 @@ self.addEventListener('message', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
+  if (new URL(event.request.url).pathname.startsWith('/broadcast/')) return;   // the commentary keeps its own checked cache (src/broadcast/booth.ts)
 
   if (event.request.mode === 'navigate') {
     // Audit 27 Oct: one cached page per route (franchise `/` vs `/quickplay/`), and only real 200s,
