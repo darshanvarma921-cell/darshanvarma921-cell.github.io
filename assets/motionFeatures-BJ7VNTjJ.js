@@ -1,1 +1,0 @@
-import{d as m}from"./features-animation-CrecQGcC.js";import"./gestures-CHsvVVky.js";import"./index-NJ8ie1Dc.js";import"./is-svg-component-ClVgL4oy.js";import"./is-html-element-B0kyVb-t.js";export{m as default};
